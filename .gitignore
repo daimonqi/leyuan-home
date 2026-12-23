@@ -1,0 +1,10 @@
+*.log
+.DS_Store
+Thumbs.db
+
+.env
+.env.*
+*.pem
+*.key
+assets/*.woff2
+node_modules/

@@ -1,0 +1,99 @@
+*{box-sizing:border-box;scrollbar-width:none}
+html{font-size:1px;background:#08080b;color-scheme:dark;--surface:#101017;--text:white;--tag:#7a92b6;--panel:#1a1a22;--note:#b08a5d;--warm:#2a1700;--muted:#ffffff99;--grad:url(assets/gradient.png);--tools:url(assets/tools.png);--nav:url(assets/nav.png)}
+html[data-theme=light]{background:#eef0f4;color-scheme:light;--surface:white;--text:#090909;--tag:#486081;--panel:#fafafa;--note:#78582f;--warm:#fff8f4;--muted:#757575;--grad:url(assets/gradient-light.png);--tools:url(assets/tools-light.png);--nav:url(assets/nav-light.png)}
+body{margin:auto;width:min(100%,375px);font:14rem/1.35 Ping,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);background:var(--surface)}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+img{display:block;width:100%;object-fit:cover}
+main{background:var(--grad) top center/100% 296rem no-repeat;min-height:100vh;padding-bottom:88rem}
+#theme{position:fixed;left:calc(50% + 208px);top:20px;z-index:8;padding:6px 14px;border:1px solid #8886;border-radius:24px;background:var(--surface);font-size:13px}
+header{position:sticky;top:-60rem;z-index:3;height:202rem;color:white}
+.status,.bar{position:relative;z-index:2}
+.status{height:54rem}
+.bar{height:44rem;display:flex;align-items:center;gap:12rem;padding:0 12rem}
+.bar>div:first-child img{width:72rem;height:32rem}
+.bar>div:last-child img{width:28rem;height:28rem}
+#search{display:flex;align-items:center;gap:8rem;flex:1;height:32rem;box-shadow:inset 0 0 0 1px #ffffff60;border-radius:8rem;background:#ffffff1a;padding:0 12rem;color:#fffc}
+#search img{width:16rem;height:16rem}
+#search span{font-size:12rem;font-weight:600;margin-left:auto}
+.recent{height:60rem;background:url(assets/recent.png) center/100% 100% no-repeat}
+.recent b{position:absolute;left:15rem;top:116rem;width:8rem;height:40rem;font:400 8rem/10rem Ping,"PingFang SC","Microsoft YaHei",sans-serif;text-align:center;color:#fffc}
+#tabs{display:flex;align-items:center;overflow:auto;gap:20rem;height:44rem;white-space:nowrap;padding:0 12rem}
+#tabs button{position:relative;flex:none;height:100%;font-size:15rem;color:#fffc}
+#tabs .active{color:white;font-size:16rem;font-weight:600}
+.active:after{content:"";position:absolute;top:33rem;left:50%;transform:translateX(-50%);width:28rem;height:10rem;background:currentColor;mask:url(assets/indicator.png) center/contain no-repeat}
+#banner{position:relative;margin:10rem 12rem;height:253rem;overflow:hidden;border-radius:8rem;touch-action:pan-y;user-select:none;background:#211822}
+#feature{height:100%;background:var(--cover) center/cover;color:#fffc}
+#feature img{height:198rem}
+#feature div{height:55rem;background:#100d1866;backdrop-filter:blur(24rem);padding:8rem}
+#feature strong{font:500 14rem/20rem Ping,"PingFang SC","Microsoft YaHei",sans-serif}
+#feature small{display:block;font-size:11rem;margin-top:3rem;color:#fff9}
+#sound,.mute{position:absolute;right:4rem;top:170rem;background:url(assets/mute.png) center/contain;width:24rem;height:24rem}
+#banner:after,.play{content:"";position:absolute;top:75rem;left:50%;transform:translateX(-50%);width:32rem;height:32rem;background:url(assets/play.png) center/contain;pointer-events:none}
+#dots{position:absolute;right:8rem;bottom:8rem;display:flex;gap:3rem}
+#dots i{width:4rem;height:2rem;background:#fff5;border-radius:2rem}
+#dots .on{width:13rem;background:white}
+#tools{height:63rem;background:var(--tools) center/100% 100% no-repeat}
+.news{display:flex;align-items:center;margin:8rem 12rem 12rem;background:var(--panel);color:var(--note);font:400 12rem/16rem Ping,"PingFang SC","Microsoft YaHei",sans-serif;height:28rem;border-radius:6rem;white-space:nowrap;overflow:hidden}
+.news img:first-child{width:32rem;height:28rem}
+.news img:last-child{width:12rem;height:12rem;margin:0 10rem 0 auto}
+#feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 12px}
+.card{overflow:hidden;align-self:start;padding-bottom:12px;position:relative}
+.cover{height:96.37rem;border-radius:6rem}
+.row{display:flex;align-items:center;gap:4rem;margin:4rem 0;height:20rem}
+.row img{width:20rem;height:20rem;border-radius:4rem}
+.row strong{display:block;font:600 13rem/16rem Ping,"PingFang SC","Microsoft YaHei",sans-serif;white-space:nowrap}
+.meta{display:flex;gap:4rem;align-items:center;color:var(--tag);font:400 10rem/12rem Ping,"PingFang SC","Microsoft YaHei",sans-serif;white-space:nowrap;height:16rem;margin-bottom:4rem}
+.meta span,.caption{background:var(--panel);border-radius:2rem;padding:2rem}
+.meta img{width:12rem;height:12rem}
+.meta .gift{height:12rem;width:68rem;border-radius:0}
+.meta .reward{width:98rem}
+[data-theme=light] .friends{content:url(assets/friends-light.png)}
+[data-theme=light] .reward{content:url(assets/reward-light.png)}
+.meta b{margin-left:2rem;font-weight:600}
+em{color:#ff7210;font:400 10rem/12rem TBMCYXT,"PingFang SC","Microsoft YaHei",sans-serif}
+.meta em{display:flex;align-items:center;gap:1rem;padding:0 2rem}
+.meta em:before{content:"";width:12rem;height:12rem;background:url(assets/star.png) center/contain}
+.caption{font:400 10rem/12rem Ping,"PingFang SC","Microsoft YaHei",sans-serif;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:var(--note);background:var(--warm);width:fit-content;max-width:100%;height:16rem;padding:2rem;border-radius:4rem}
+.caption:not(.plain):before{content:"";display:inline-block;vertical-align:top;width:10rem;height:12rem;background:currentColor;mask:url(assets/recommend.png) center/contain;opacity:.6}
+.plain{background:none;color:var(--muted);padding-inline:0}
+[data-id="2"] .caption{background:var(--panel);color:var(--tag)}
+.wide{grid-column:1/-1}
+.wide .cover{height:197rem}
+.wide .row{height:36rem;margin:8rem 0;gap:8rem;align-items:flex-start}
+.wide .row>img{height:36rem;width:36rem;border-radius:6rem}
+.wide strong{font:500 14rem/20rem Ping,"PingFang SC","Microsoft YaHei",sans-serif}
+.wide .meta{margin:0}
+.score{margin:3rem 0 0 auto;font:400 20rem/26rem TBMCYXT,"PingFang SC","Microsoft YaHei",sans-serif;text-align:center}
+.wide .score img{border-radius:0;width:32.89rem;height:7rem;margin:auto}
+.badge{position:absolute;left:0;top:0;width:68rem;height:18rem}
+[data-id="2"] .badge{left:-4rem}
+nav{position:fixed;bottom:0;width:min(100%,375px);height:88rem;background:var(--nav) center/100% 100% no-repeat;z-index:4}
+nav button{width:20%;height:54rem}
+.stuck header{color:var(--text)}
+.stuck #search,.stuck #tabs button{color:inherit}
+.stuck #search{background:#8882;box-shadow:inset 0 0 0 1px #8885}
+[data-theme=light] .stuck :is(.status,#search img,.bar>div:last-child img){filter:invert(1)}
+@media(max-width:560px){
+ body,nav{width:100%}
+ html{font-size:.266666667vw}
+ #theme{left:50%;transform:translateX(-50%);top:14rem;background:#0002;color:white;font-size:11rem;padding:3rem 10rem;border-color:#fff6}
+ [data-theme=light] .stuck #theme{color:#222}
+}
+
+.card:is([data-id="0"],[data-id="5"],[data-id="7"],[data-id="8"]) .caption:before{mask-image:url(assets/spark.png);width:12rem;margin-left:-2rem}
+.card[data-id="2"] .caption:before{mask-image:url(assets/like.png);opacity:1}
+html:not([data-theme=light]) .wide .score img{background:currentColor;mask:url(assets/rating.png) center/contain;object-position:100rem}
+.wide{padding-bottom:16rem}
+[data-id="12"]{padding-bottom:17rem}
+[data-id="5"]{padding-bottom:12rem}
+[data-id="5"] .row strong{font-weight:400}
+[data-id="5"] .meta .byline{font:400 12rem/16rem Ping,"PingFang SC","Microsoft YaHei",sans-serif;width:116rem;color:var(--text)}
+[data-id="5"] .unrated{background:var(--panel)}
+[data-id="2"] .meta{color:var(--muted);gap:8rem}
+[data-id="2"] .meta img{border-radius:3rem}
+.meta .mini{border-radius:3rem}
+.card{border-radius:6rem 6rem 0 0}
+#tabs button:last-child{font-weight:600}
+.cover-window{height:96.37rem;border-radius:6rem;overflow:hidden}
+.cover-window .cover{height:124%;object-position:top}
+#feed>div:not(.card) img{height:172.37rem}
