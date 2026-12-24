@@ -1,4 +1,4 @@
-﻿/* Alibaba Fonts: https://www.alibabafonts.com/#/more */
+/* Alibaba Fonts: https://www.alibabafonts.com/#/more */
 @font-face {
   font-family: TBMCYXT;
   src: url("assets/TaoBaoMaiCaiTi-Regular.woff2") format("woff2");
@@ -54,6 +54,7 @@ header{position:sticky;top:-60rem;z-index:3;height:202rem;color:white}
 .meta span,.caption{background:var(--panel);border-radius:2rem;padding:2rem}
 .meta img{width:12rem;height:12rem}
 .meta .gift{height:12rem;width:68rem;border-radius:0}
+.card[data-id='4'] .meta{height:12rem}
 .meta .reward{width:98rem}
 .meta .category{padding:0;margin-left:2rem;font-weight:400}
 .meta .friends{display:inline-flex;align-items:center;gap:2rem;height:12rem;padding:0 2rem 0 0;color:#ff7210;background:none;box-shadow:inset 0 0 0 .5px var(--friend-stroke);border-radius:3rem}
