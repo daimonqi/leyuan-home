@@ -102,3 +102,12 @@ html:not([data-theme=light]) .wide .score img{background:currentColor;mask:url(a
 .card{border-radius:6rem 6rem 0 0}
 #tabs button:last-child{font-weight:600}
 #feed>div:not(.card) img{height:172.37rem}
+
+.sample .cover,.sample-icon,.sample-avatar{background-image:url(assets/feed-preview.png);background-repeat:no-repeat}
+.sample .cover{background-size:215.2174% 615.3846%}
+.sample-icon{flex:none;width:20rem;height:20rem;border-radius:4rem;background-size:1800% 2909.091%}
+.sample-avatar{width:16rem;height:16rem;border-radius:4rem;background-size:2200% 3555.556%;background-position:3.44% 93.41%}
+.sample strong{overflow:hidden;text-overflow:ellipsis}
+.sample.post .meta{color:var(--muted)}
+.sample.post .caption{background:var(--panel);color:var(--tag)}
+.sample.post .caption:before{mask-image:url(assets/like.png);background:var(--tag)}

@@ -38,9 +38,20 @@ function card(i){
  <div class="row">${i===2?'':'<img src="assets/'+icon+'" alt="">'}<div><strong>${title}</strong>${wide?tags:''}</div>${score}</div>
  ${wide?'':tags}<div class="caption ${plain.includes(i)?'plain':''}">${caption}</div></div>`;
 }
+function previewCard([title,rating,tags,desc,badge],i){
+ const post=i===4, x=i%2?206:13, y=[64,256,449][Math.floor(i/2)];
+ const iconX=i===1?208:x,iconY=[172,365,557][Math.floor(i/2)];
+ const icon=post?'<i class="sample-avatar"></i>':`<i class="sample-icon" style="background-position:${100*iconX/374}% ${100*iconY/618}%"></i>`;
+ const meta=post?icon+tags[0]:(rating?ratingMark(rating):'')+tags.map(tag=>`<span>${tag.replace(/ #(\d+)/,'<b>#$1</b>')}</span>`).join('');
+ return `<div class="card sample ${post?'post':''}">
+ <div class="cover" role="img" aria-label="${badge||title}" style="background-position:${100*x/212}% ${100*y/536}%"></div>
+ <div class="row">${post?'':icon}<strong title="${title}">${title}</strong></div>
+ <div class="meta">${meta}</div>
+ <div class="caption ${post||i===3?'':'plain'}">${desc}</div></div>`;
+}
 function channel(i){
  [...$('#tabs').children].forEach((b,j)=>b.classList.toggle('active',i===j));
- feed.innerHTML=groups[i].map(j=>card(j)+(i===0&&j===4?'<div style="align-self:start"><img alt="经典冒险之旅" src="assets/collection.png"></div>':'')).join('');
+ feed.innerHTML=i===0?previewCards.map(previewCard).join('')+ids.slice(5).map(card).join(''):groups[i].map(card).join('');
  if(document.readyState!=='loading')alignRatings();
  window.scrollTo(0,0);
 }
