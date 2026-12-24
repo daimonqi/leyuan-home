@@ -1,41 +1,47 @@
 const $ = q => document.querySelector(q);
 const feed = $('#feed');
-const ids = games.map((_,i)=>i);
+const ids = [0,1,2,3,4,6,7,8,9,10,11,12,13,14,15,16,17,18];
 const channels = ['推荐','每日新游','PC游戏','233派对','即将上线','预约榜','其他'];
 const groups = [ids,[14,15,16,17,12],[8,9,13,17],[2,0,6,10],[14,17],[17,14,16],[4,7,11,18]];
-const badgeFiles=['follow','follow','editor','stream','benefit','instant'];
-const labels = ['关注有更新','关注有更新','编辑推荐','主播热玩','福利可领','即点即玩'];
+const badgeFiles=['follow','follow','editor','stream','benefit'];
+const labels = ['关注有更新','关注有更新','编辑推荐','主播热玩','福利可领'];
 $('#tabs').innerHTML=channels.map((name,i)=>'<button data-tab="'+i+'">'+name+'</button>').join('');
 const ranks = {0:2,1:6,12:1};
 const plain = [1,4,6,9,10,11];
+// Both marks share a 12-unit line. The star occupies 30/36 of its PNG.
+function ratingMark(value){
+ return `<svg class="rating-mark" viewBox="0 0 30 12" role="img" aria-label="评分 ${value}">
+  <image href="assets/star.png" x="0.5" y="1" width="10" height="10"/>
+  <text x="12" y="9.4">${value}</text>
+ </svg>`;
+}
 function card(i){
- const [title,rating,tag,type,desc]=games[i], wide=i===5||i>=12;
+ const [title,rating,tag,type,desc]=games[i], wide=i>=12;
+ const cover=i===6?'roblox.webp':i+'.jpg';
+ const icon=i===6?'roblox-icon.webp':i+'i.jpg';
  const rank=ranks[i]?'<b>#'+ranks[i]+'</b>':'';
- const stars=!wide&&rating&&![0,2,4].includes(i)?'<em>'+rating+'</em>':'';
- let meta=stars+'<span>'+tag+rank+([5,7,13,14,15,16,17,18].includes(i)?'<b>'+type+'</b>':'')+'</span>';
+ const stars=!wide&&rating&&![0,2,4].includes(i)?ratingMark(rating):'';
+ let meta=stars+'<span>'+tag+rank+([7,13,14,15,16,17,18].includes(i)?'<span class="category">'+type+'</span>':'')+'</span>';
  if(wide)meta+='<span>手游</span>';
  if(i===3)meta=stars;
- if(i===5)meta='<img class="mini" src="assets/5i.jpg" alt=""><strong class="byline">'+title+'</strong><em class="unrated"></em>'+meta;
  if(i===2)meta='<img src="assets/2i.jpg" alt="">蛋仔派对';
- if(i===4||i===6){
-  const key=i===4?'reward':'friends';
-  const text=i===4?'领 登录领取游戏礼包':'好友也在玩';
-  meta=`<img class="gift ${key}" src="assets/${key}.png" alt="${text}">`;
- }
+ if(i===4)meta='<img class="gift reward" src="assets/reward.png" alt="领 登录领取游戏礼包">';
+ if(i===6)meta='<span class="friends"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><circle cx="6" cy="5" r="3"/><circle cx="12" cy="6" r="2.2"/><path d="M.5 13a5.5 4.3 0 0 1 11 0v1H.5zm12.4 1v-1a5.3 5.3 0 0 0-1.8-4c2.6-.3 4.5 1.5 4.5 4v1z"/></svg>好友也在玩</span>';
  const tags='<div class="meta">'+meta+'</div>';
  const score=wide&&rating?'<em class="score"><img src="assets/rating.png" alt="233乐园">'+rating+'</em>':'';
  const label=labels[i]||(i===12?'关注有更新':'');
  const caption=i===2?'有25人觉得赞':desc;
  return `<div class="card ${wide?'wide':''}" data-id="${i}">
- ${i===6?'<div class="cover-window">':''}<img class="cover" src="assets/${i}.jpg" alt="">${i===6?'</div>':''}
+ <img class="cover" src="assets/${cover}" alt="">
  ${label?'<img class="badge" src="assets/'+(badgeFiles[i]||'follow')+'.png" alt="'+label+'">':''}
  ${wide?'<span class="play"></span><span class="mute"></span>':''}
- <div class="row">${i===2||i===5?'':'<img src="assets/'+i+'i.jpg" alt="">'}<div><strong>${i===5?'竞拍仓库，谁能淘到隐藏珍品？':title}</strong>${wide?tags:''}</div>${score}</div>
+ <div class="row">${i===2?'':'<img src="assets/'+icon+'" alt="">'}<div><strong>${title}</strong>${wide?tags:''}</div>${score}</div>
  ${wide?'':tags}<div class="caption ${plain.includes(i)?'plain':''}">${caption}</div></div>`;
 }
 function channel(i){
  [...$('#tabs').children].forEach((b,j)=>b.classList.toggle('active',i===j));
  feed.innerHTML=groups[i].map(j=>card(j)+(i===0&&j===4?'<div style="align-self:start"><img alt="经典冒险之旅" src="assets/collection.png"></div>':'')).join('');
+ if(document.readyState!=='loading')alignRatings();
  window.scrollTo(0,0);
 }
 channel(0);
@@ -99,3 +105,19 @@ if (['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname) || location.
     document.fonts.add(new FontFace(family, `url(assets/${file}.woff2)`, { weight }));
   }
 }
+
+// Recalculate the ink centre when the local face loads or a system face is used.
+async function alignRatings(){
+ const canvas=document.createElement('canvas');
+ const ctx=canvas.getContext('2d');
+ if(!ctx)return;
+ const font='400 100px TBMCYXT, "PingFang SC", "Microsoft YaHei", sans-serif';
+ try{await document.fonts.load(font,'0123456789.')}catch{}
+ ctx.font=font;
+ document.querySelectorAll('.rating-mark text').forEach(node=>{
+  const m=ctx.measureText(node.textContent);
+  const centre=(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/20;
+  if(Number.isFinite(centre))node.setAttribute('y',6+centre);
+ });
+}
+alignRatings();
