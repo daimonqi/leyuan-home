@@ -8,3 +8,4 @@ Thumbs.db
 *.key
 assets/*.woff2
 node_modules/
+!assets/TaoBaoMaiCaiTi-Regular.woff2

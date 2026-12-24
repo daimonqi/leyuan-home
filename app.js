@@ -99,14 +99,13 @@ if (['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname) || location.
   for (const [family, file, weight] of [
     ['Ping', 'pingfang-regular', '400'],
     ['Ping', 'pingfang-medium', '500'],
-    ['Ping', 'pingfang-semibold', '600'],
-    ['TBMCYXT', 'taobao-maicai', '400']
+    ['Ping', 'pingfang-semibold', '600']
   ]) {
     document.fonts.add(new FontFace(family, `url(assets/${file}.woff2)`, { weight }));
   }
 }
 
-// Recalculate the ink centre when the local face loads or a system face is used.
+// Align the score with the star after the web font loads.
 async function alignRatings(){
  const canvas=document.createElement('canvas');
  const ctx=canvas.getContext('2d');

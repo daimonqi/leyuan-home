@@ -1,3 +1,11 @@
+﻿/* Alibaba Fonts: https://www.alibabafonts.com/#/more */
+@font-face {
+  font-family: TBMCYXT;
+  src: url("assets/TaoBaoMaiCaiTi-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
 *{box-sizing:border-box;scrollbar-width:none}
 html{font-size:1px;background:#08080b;color-scheme:dark;--surface:#101017;--text:white;--tag:#7a92b6;--panel:#1a1a22;--note:#b08a5d;--reward-icon:#6b4c25;--friend-stroke:#8b3a00;--warm:#2a1700;--muted:#ffffff99;--grad:url(assets/gradient.png);--tools:url(assets/tools.png);--nav:url(assets/nav.png)}
 html[data-theme=light]{background:#eef0f4;color-scheme:light;--surface:white;--text:#090909;--tag:#486081;--panel:#fafafa;--note:#78582f;--reward-icon:#cca475;--friend-stroke:#ff8d4d;--warm:#fff8f4;--muted:#757575;--grad:url(assets/gradient-light.png);--tools:url(assets/tools-light.png);--nav:url(assets/nav-light.png)}
